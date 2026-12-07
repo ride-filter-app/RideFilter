@@ -9,6 +9,8 @@
   <meta name="keywords" content="Ride Filter, Rapido Ride Filter, Rapido Bike Filter, Rapido Auto Filter, Rapido Car Ride Filter, Android Ride Filter App">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Ride Filter">
+  <meta name="theme-color" content="#0b1220">
+
   <link rel="canonical" href="https://ridefilter.in/">
   <link rel="icon" type="image/png" href="/ride-filter-logo.png.png">
 
@@ -17,7 +19,11 @@
   <meta property="og:description" content="Filter Rapido Bike, Auto and Car ride requests using your preferred distance rules.">
   <meta property="og:url" content="https://ridefilter.in/">
   <meta property="og:image" content="https://ridefilter.in/ride-filter-logo.png.png">
+
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ride Filter – Rapido Ride Filter App">
+  <meta name="twitter:description" content="Filter supported Rapido Bike, Auto and Car ride requests using your preferred distance rules.">
+  <meta name="twitter:image" content="https://ridefilter.in/ride-filter-logo.png.png">
 
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-N3WW158N8M"></script>
@@ -34,70 +40,37 @@
     crossorigin="anonymous"></script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "name": "Ride Filter",
-        "url": "https://ridefilter.in/",
-        "description": "Official website for downloading the Ride Filter Android application."
-      },
-      {
-        "@type": "MobileApplication",
-        "name": "Ride Filter",
-        "operatingSystem": "Android",
-        "applicationCategory": "UtilitiesApplication",
-        "description": "An Android application that helps users filter supported Rapido Bike, Auto and Car ride requests using distance rules.",
-        "downloadUrl": "https://github.com/ride-filter-app/RideFilter/releases/download/v2.1/Ride.Filter.apk",
-        "offers": [
-          {
-            "@type": "Offer",
-            "price": "10",
-            "priceCurrency": "INR",
-            "description": "1 day pass"
-          },
-          {
-            "@type": "Offer",
-            "price": "25",
-            "priceCurrency": "INR",
-            "description": "3 days pass"
-          },
-          {
-            "@type": "Offer",
-            "price": "50",
-            "priceCurrency": "INR",
-            "description": "1 week pass"
-          },
-          {
-            "@type": "Offer",
-            "price": "200",
-            "priceCurrency": "INR",
-            "description": "1 month pass"
-          }
-        ]
-      },
-      {
-        "@type": "Organization",
-        "name": "Ride Filter",
-        "url": "https://ridefilter.in/",
-        "logo": "https://ridefilter.in/ride-filter-logo.png.png",
-        "email": "ridefiltersupport@gmail.com"
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Ride Filter",
+      "operatingSystem": "Android",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "An Android app designed to help drivers filter supported ride requests using distance preferences.",
+      "url": "https://ridefilter.in/",
+      "downloadUrl": "https://github.com/ride-filter-app/RideFilter/releases/download/v2.1/Ride.Filter.apk",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
       }
-    ]
-  }
+    }
   </script>
 
   <style>
     :root {
       --bg: #0b1220;
-      --panel: #121d31;
-      --panel2: #17243a;
-      --text: #f5f7fb;
-      --muted: #b8c3d6;
-      --accent: #d7ff64;
-      --line: #293951;
-      --danger: #ffb4a9;
+      --surface: #111c2e;
+      --surface-light: #17243a;
+      --text: #f8fafc;
+      --muted: #aab8cc;
+      --accent: #8b5cf6;
+      --accent-hover: #7c3aed;
+      --border: rgba(255,255,255,0.12);
+      --success: #25d366;
+      --danger: #ef4444;
+      --radius: 16px;
+      --container: 1120px;
     }
 
     * {
@@ -112,41 +85,74 @@
     }
 
     body {
+      font-family: Arial, Helvetica, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.7;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
     img {
       max-width: 100%;
       height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: #c4b5fd;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #ffffff;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    button {
+      font: inherit;
     }
 
     .container {
-      width: min(1120px, 92%);
-      margin: auto;
+      width: min(var(--container), calc(100% - 40px));
+      margin-inline: auto;
     }
 
-    header {
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 38px;
+    }
+
+    .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(11, 18, 32, .96);
-      border-bottom: 1px solid var(--line);
+      z-index: 1000;
+      background: rgba(11,18,32,0.96);
       backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav {
+    .navbar {
       min-height: 72px;
       display: flex;
       align-items: center;
@@ -161,379 +167,551 @@
       color: var(--text);
       font-size: 21px;
       font-weight: 800;
-      white-space: nowrap;
+      text-decoration: none;
     }
 
     .brand img {
-      width: 43px;
-      height: 43px;
+      width: 42px;
+      height: 42px;
       object-fit: contain;
+      border-radius: 10px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
+      gap: 22px;
+      list-style: none;
     }
 
     .nav-links a {
-      color: var(--muted);
+      color: var(--text);
       font-size: 14px;
-      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     .nav-links a:hover {
-      color: var(--accent);
+      color: #c4b5fd;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--surface-light);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 86px 0 76px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(139,92,246,.20), transparent 35%),
+        radial-gradient(circle at 90% 80%, rgba(37,211,102,.09), transparent 30%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      padding: 7px 13px;
+      border: 1px solid rgba(139,92,246,.4);
+      background: rgba(139,92,246,.12);
+      color: #c4b5fd;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: #a78bfa;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #111827;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-weight: 800;
-      border: 0;
+      min-height: 48px;
+      padding: 12px 21px;
+      border-radius: 11px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      border: 1px solid transparent;
       cursor: pointer;
-      text-align: center;
-      transition: transform .2s, opacity .2s;
+      transition: transform .2s ease, background .2s ease;
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      opacity: .93;
-      text-decoration: none;
     }
 
-    .btn-outline {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
+    .btn-primary {
+      color: #fff;
+      background: var(--accent);
     }
 
-    .hero {
-      padding: 58px 0 55px;
+    .btn-primary:hover {
+      color: #fff;
+      background: var(--accent-hover);
     }
 
-    .hero-grid {
+    .btn-secondary {
+      color: var(--text);
+      background: var(--surface-light);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      color: #fff;
+      background: #263650;
+    }
+
+    .hero-visual {
+      background: linear-gradient(145deg, #17243a, #101a2b);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 25px;
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      border-radius: 15px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 25px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139,92,246,.6);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: rgba(139,92,246,.16);
+      border-radius: 13px;
+      font-size: 23px;
+      margin-bottom: 17px;
+    }
+
+    .feature-card h3 {
+      font-size: 19px;
+      margin-bottom: 9px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .about-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 35px;
       align-items: center;
     }
 
-    .hero-content {
-      order: 1;
-    }
-
-    .hero-video {
-      order: 2;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      color: var(--accent);
-      border: 1px solid var(--line);
-      background: var(--panel);
-      border-radius: 30px;
-      padding: 6px 13px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(34px, 5vw, 54px);
-      line-height: 1.12;
-      margin-bottom: 18px;
-      letter-spacing: -1.2px;
-    }
-
-    h1 span {
-      color: var(--accent);
-    }
-
-    .hero p {
+    .about-content p {
       color: var(--muted);
-      font-size: 17px;
+      margin-bottom: 16px;
+    }
+
+    .about-points {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .about-points li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .about-points li::before {
+      content: "✓";
+      color: #4ade80;
+      font-weight: 800;
+    }
+
+    .about-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .download-box {
+      max-width: 760px;
+      margin: auto;
+      text-align: center;
+      padding: 38px;
+      border-radius: 22px;
+      border: 1px solid rgba(139,92,246,.35);
+      background: linear-gradient(145deg, #17243a, #111c2e);
+    }
+
+    .download-box h3 {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .download-box p {
+      color: var(--muted);
       margin-bottom: 22px;
     }
 
-    .hero-actions {
+    .download-meta {
       display: flex;
-      gap: 12px;
+      justify-content: center;
       flex-wrap: wrap;
-      margin: 22px 0;
-    }
-
-    .small-note {
+      gap: 18px;
+      margin-top: 18px;
       color: var(--muted);
       font-size: 13px;
     }
 
-    .video-box {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 12px;
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
-    }
-
-    .video-box img {
-      display: block;
+    .video-wrapper {
       width: 100%;
-      border-radius: 13px;
+      max-width: 820px;
+      margin: auto;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #000;
     }
 
-    .video-caption {
-      padding: 12px 5px 3px;
-      color: var(--muted);
-      font-size: 14px;
-      text-align: center;
+    .video-wrapper video {
+      width: 100%;
+      display: block;
     }
 
-    section {
-      padding: 55px 0;
-    }
-
-    .section-heading {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 32px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(27px, 4vw, 38px);
-      margin-bottom: 10px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-    }
-
-    .grid {
+    .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 23px;
-      border-radius: 17px;
-      height: 100%;
+    .step-card {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
     }
 
-    .card h3 {
-      color: var(--accent);
-      font-size: 19px;
-      margin-bottom: 9px;
-    }
-
-    .card p,
-    .card li {
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .card ul {
-      padding-left: 20px;
-      margin-top: 10px;
-    }
-
-    .highlight {
-      background: linear-gradient(135deg, #17243a, #101a2b);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 30px;
-    }
-
-    .highlight h2 {
-      margin-bottom: 12px;
-      font-size: 28px;
-    }
-
-    .highlight p {
-      color: var(--muted);
+    .step-number {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-weight: 800;
       margin-bottom: 15px;
+    }
+
+    .step-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 17px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+
+    .price-card h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
     }
 
     .price {
       font-size: 34px;
-      font-weight: 900;
-      color: var(--accent);
-      margin: 10px 0;
+      font-weight: 800;
+      margin-bottom: 8px;
     }
 
-    .price-card {
-      text-align: center;
+    .price-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 18px;
     }
 
     .price-card .btn {
-      margin-top: 16px;
       width: 100%;
     }
 
-    .faq-item {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      padding: 18px 20px;
-      margin-bottom: 12px;
+    .faq-list {
+      max-width: 850px;
+      margin: auto;
+      display: grid;
+      gap: 13px;
     }
 
-    .faq-item h3 {
-      color: var(--accent);
-      font-size: 17px;
-      margin-bottom: 7px;
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 19px 21px;
+    }
+
+    .faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .faq-item p {
       color: var(--muted);
-      font-size: 15px;
+      padding-top: 12px;
+      font-size: 14px;
     }
 
-    .legal h3 {
-      color: var(--accent);
-      margin: 22px 0 7px;
-      font-size: 19px;
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 760px;
+      margin: auto;
     }
 
-    .legal p,
-    .legal li {
-      color: var(--muted);
-      margin-bottom: 10px;
-      font-size: 15px;
-    }
-
-    .legal ul {
-      padding-left: 22px;
-    }
-
-    .contact-box {
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 24px;
       text-align: center;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 35px 20px;
     }
 
-    .contact-box p {
-      color: var(--muted);
-      margin: 10px 0 20px;
+    .contact-card h3 {
+      margin-bottom: 8px;
     }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 0;
-      text-align: center;
+    .contact-card p {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 14px;
+      margin-bottom: 13px;
+    }
+
+    .site-footer {
+      padding: 35px 0;
+      background: #070d17;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .footer-links {
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
       gap: 16px;
-      margin: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 18px;
     }
 
     .whatsapp-float {
       position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 200;
-      background: #25d366;
-      color: white;
+      right: 22px;
+      bottom: 22px;
+      z-index: 2000;
       width: 57px;
       height: 57px;
+      display: grid;
+      place-items: center;
+      background: #25d366;
+      color: #052e16;
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 27px;
-      font-weight: bold;
-      box-shadow: 0 5px 20px rgba(0,0,0,.3);
+      font-size: 17px;
+      font-weight: 900;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      box-shadow: 0 8px 25px rgba(0,0,0,.3);
     }
 
     .whatsapp-float:hover {
-      text-decoration: none;
-      transform: scale(1.05);
+      background: #20bd5a;
+      color: #052e16;
     }
 
-    .disclaimer {
-      border-left: 3px solid var(--accent);
-      padding: 12px 16px;
-      background: var(--panel);
-      color: var(--muted);
-      border-radius: 5px;
-      font-size: 13px;
-      margin-top: 20px;
-    }
-
-    @media (max-width: 850px) {
-      .nav {
-        padding: 12px 0;
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .nav-links {
-        gap: 13px;
-      }
-
+    @media (max-width: 900px) {
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 25px;
       }
 
-      .hero-content,
-      .hero-video {
-        order: initial;
+      .hero-visual {
+        max-width: 600px;
+        margin: auto;
       }
 
-      .grid {
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 680px) {
+      .container {
+        width: min(var(--container), calc(100% - 30px));
+      }
+
+      .navbar {
+        min-height: 65px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
       .nav-links {
-        gap: 10px 15px;
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        padding: 18px 20px 22px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        background: #0b1220;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
       }
 
       .nav-links a {
-        font-size: 13px;
+        display: block;
+        padding: 7px 0;
       }
 
       .hero {
-        padding-top: 35px;
+        padding: 60px 0;
       }
 
-      .hero-actions {
-        flex-direction: column;
+      .hero h1 {
+        font-size: 39px;
       }
 
-      .hero-actions .btn {
-        width: 100%;
+      .hero-description {
+        font-size: 15px;
       }
 
-      .grid {
+      .section {
+        padding: 58px 0;
+      }
+
+      .feature-grid,
+      .steps-grid,
+      .pricing-grid,
+      .about-grid,
+      .contact-grid {
         grid-template-columns: 1fr;
       }
 
-      section {
-        padding: 42px 0;
+      .download-box {
+        padding: 26px 19px;
       }
 
-      .highlight {
-        padding: 22px;
+      .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .whatsapp-float {
+        width: 53px;
+        height: 53px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -541,565 +719,462 @@
 
 <body>
 
-<header>
-  <div class="container nav">
-    <a class="brand" href="#home">
-      <img src="/ride-filter-logo.png.png" alt="Ride Filter logo">
+<header class="site-header">
+  <div class="container navbar">
+    <a class="brand" href="#home" aria-label="Ride Filter home">
+      <img src="/ride-filter-logo.png.png" alt="Ride Filter logo" width="42" height="42">
       <span>Ride Filter</span>
     </a>
 
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#features">Features</a>
-      <a href="#download">Download</a>
-      <a href="#passes">Passes</a>
-      <a href="#faq">FAQ</a>
-      <a href="#contact">Support</a>
+    <button class="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="main-navigation">
+      Menu
+    </button>
+
+    <nav aria-label="Main navigation">
+      <ul class="nav-links" id="main-navigation">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#download">Download</a></li>
+        <li><a href="#installation">Installation</a></li>
+        <li><a href="#passes">Passes</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
   </div>
 </header>
 
 <main>
 
-  <!-- HERO -->
   <section class="hero" id="home">
     <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">Android Utility App for Drivers</span>
 
-      <div class="hero-content">
-        <span class="eyebrow">Android App · Rapido Ride Filtering</span>
+        <h1>
+          Take Control of Your
+          <span>Ride Requests</span>
+        </h1>
 
-        <h1>Choose Your Rides with <span>Ride Filter</span></h1>
-
-        <p>
-          Ride Filter is designed for Rapido captains who want to filter
-          supported Bike, Auto and Car ride requests using pickup distance
-          and trip distance preferences.
+        <p class="hero-description">
+          Ride Filter is designed to help supported drivers manage ride
+          requests using their preferred pickup and trip distance rules.
         </p>
 
         <div class="hero-actions">
-          <a class="btn" href="https://github.com/ride-filter-app/RideFilter/releases/download/v2.1/Ride.Filter.apk">
-            Download Ride Filter APK
+          <a class="btn btn-primary" href="#download">
+            Download App
           </a>
 
-          <a class="btn btn-outline" href="#installation">
-            Installation Guide
+          <a class="btn btn-secondary" href="#features">
+            Explore Features
           </a>
         </div>
-
-        <p class="small-note">
-          Android application · Download the APK and follow the installation instructions.
-        </p>
-
-        <p class="small-note">
-          Join our WhatsApp group for updates and announcements.
-          <a href="https://chat.whatsapp.com/KxoLq2fBCbl5OqmsDmIwgU?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener noreferrer">
-            Join WhatsApp Group
-          </a>
-        </p>
       </div>
 
-      <div class="hero-video">
-        <div class="video-box">
-          <a href="https://youtu.be/RztOj_8WI4o" target="_blank" rel="noopener noreferrer">
-            <img
-              src="https://img.youtube.com/vi/RztOj_8WI4o/hqdefault.jpg"
-              alt="Watch the Ride Filter app tutorial on YouTube">
-          </a>
-          <div class="video-caption">
-            Watch the Ride Filter app tutorial
-          </div>
-        </div>
+      <div class="hero-visual">
+        <img
+          src="/ride-filter-logo.png.png"
+          alt="Ride Filter Android application logo"
+          width="500"
+          height="500">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <h2 class="section-title">Ride Filter Features</h2>
+
+      <p class="section-subtitle">
+        Helpful tools designed around driver preferences and ride distance.
+      </p>
+
+      <div class="feature-grid">
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🏍️</div>
+          <h3>Bike Ride Filtering</h3>
+          <p>
+            Set your preferred distance rules for supported bike ride requests.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🛺</div>
+          <h3>Auto Ride Filtering</h3>
+          <p>
+            Manage supported auto ride requests according to your preferences.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🚕</div>
+          <h3>Car Ride Filtering</h3>
+          <p>
+            Configure distance preferences for supported car ride requests.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">📍</div>
+          <h3>Pickup Distance</h3>
+          <p>
+            Use pickup distance preferences to manage which requests suit you.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🛣️</div>
+          <h3>Trip Distance</h3>
+          <p>
+            Configure trip distance preferences according to your requirements.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">⚙️</div>
+          <h3>Easy Settings</h3>
+          <p>
+            Manage your available preferences from the application.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+
+      <div class="about-content">
+        <h2 class="section-title" style="text-align:left">
+          About Ride Filter
+        </h2>
+
+        <p>
+          Ride Filter is an independent Android utility application
+          developed to help drivers manage supported ride requests
+          using distance-based preferences.
+        </p>
+
+        <p>
+          The application is intended to provide a simple interface
+          for configuring available ride filtering preferences.
+        </p>
+
+        <ul class="about-points">
+          <li>Simple application interface</li>
+          <li>Distance preference settings</li>
+          <li>Bike, Auto and Car support where available</li>
+          <li>Driver-focused utility features</li>
+        </ul>
+      </div>
+
+      <div class="about-visual
+        src="/ride-filter-logo.png.png"
+          alt="Ride Filter application"
+          width="500"
+          height="500">
       </div>
 
     </div>
   </section>
 
-  <!-- FEATURES -->
-  <section id="features">
+  <section class="section" id="download">
     <div class="container">
-      <div class="section-heading">
-        <h2>Ride Filter Features</h2>
-        <p>Useful ride filtering tools for supported Rapido ride requests.</p>
-      </div>
+      <h2 class="section-title">Download Ride Filter</h2>
 
-      <div class="grid">
-        <div class="card">
-          <h3>Pickup Distance Filter</h3>
-          <p>Set your preferred pickup distance to help filter ride requests based on how far away the pickup location is.</p>
-        </div>
+      <p class="section-subtitle">
+        Get the Android application from the official download source.
+      </p>
 
-        <div class="card">
-          <h3>Trip Distance Filter</h3>
-          <p>Choose your preferred trip distance range for filtering supported ride requests.</p>
-        </div>
+      <div class="download-box">
+        <h3>Ride Filter for Android</h3>
 
-        <div class="card">
-          <h3>Auto Accept</h3>
-          <p>Use the Auto Accept functionality with your configured ride filtering rules.</p>
-        </div>
-
-        <div class="card">
-          <h3>Ride Status</h3>
-          <p>Check the app's ride filtering status and manage the feature from the app.</p>
-        </div>
-
-        <div class="card">
-          <h3>Reject Delay</h3>
-          <p>Configure the available reject delay setting according to your preferences.</p>
-        </div>
-
-        <div class="card">
-          <h3>Ride Records</h3>
-          <p>View available ride records and related information inside the application.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <div class="highlight">
-        <h2>What is Ride Filter?</h2>
         <p>
-          Ride Filter is an independent Android utility application created
-          to help Rapido captains manage supported ride requests using
-          configurable pickup and trip distance rules.
+          Download the application and follow the installation instructions.
         </p>
-        <p>
-          The application supports the relevant Rapido Bike, Auto and Car
-          ride interfaces. Availability and behavior may depend on the
-          supported app version, device and Android settings.
-        </p>
-        <p>
-          Ride Filter is not an official Rapido product and is not affiliated
-          with or endorsed by Rapido.
-        </p>
-      </div>
-    </div>
-  </section>
 
-  <!-- DOWNLOAD -->
-  <section id="download">
-    <div class="container">
-      <div class="section-heading">
-        <h2>Download Ride Filter APK</h2>
-        <p>Download the Android installation file from our GitHub release page.</p>
-      </div>
-
-      <div class="contact-box">
-        <h2>Ride Filter for Android</h2>
-        <p>
-          Use the download link below to get the APK file.
-          Follow the installation guide before opening the app.
-        </p>
-        <a class="btn" href="https://github.com/ride-filter-app/RideFilter/releases/download/v2.1/Ride.Filter.apk">
+        <a
+          class="btn btn-primary"
+          href="https://github.com/ride-filter-app/RideFilter/releases/download/v2.1/Ride.Filter.apk"
+          target="_blank"
+          rel="noopener noreferrer">
           Download APK
         </a>
-        <p class="small-note" style="margin-top:15px;">
-          If the download does not start, open the
-          <a href="https://github.com/ride-filter-app/RideFilter/releases" target="_blank" rel="noopener noreferrer">
-            GitHub Releases page
-          </a>.
-        </p>
-      </div>
-    </div>
-  </section>
 
-  <!-- INSTALLATION -->
-  <section id="installation">
-    <div class="container">
-      <div class="section-heading">
-        <h2>How to Install Ride Filter</h2>
-        <p>Follow these steps to install the Android APK.</p>
-      </div>
-
-      <div class="grid">
-        <div class="card">
-          <h3>Step 1 – Download</h3>
-          <p>Tap the Download APK button and wait for the APK file to download.</p>
-        </div>
-
-        <div class="card">
-          <h3>Step 2 – Allow Installation</h3>
-          <p>If Android asks for permission, allow installation from the browser or file manager you used to download the APK.</p>
-        </div>
-
-        <div class="card">
-          <h3>Step 3 – Install</h3>
-          <p>Open the downloaded APK and follow the Android installation instructions.</p>
-        </div>
-
-        <div class="card">
-          <h3>Step 4 – Open the App</h3>
-          <p>Open Ride Filter and follow the in-app setup instructions.</p>
-        </div>
-
-        <div class="card">
-          <h3>Step 5 – Permissions</h3>
-          <p>Review the permission explanations in the app. Enable only the permissions required for the features you choose to use.</p>
-        </div>
-
-        <div class="card">
-          <h3>Step 6 – Configure Rules</h3>
-          <p>Set your pickup distance and trip distance preferences before using ride filtering.</p>
+        <div class="download-meta">
+          <span>Android application</span>
+          <span>APK download</span>
+          <span>Official release link</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PASSES -->
-  <section id="passes">
+  <section class="section" id="demo">
     <div class="container">
-      <div class="section-heading">
-        <h2>Ride Filter Pass Plans</h2>
-        <p>Choose a pass duration from the available options inside the app.</p>
-      </div>
+      <h2 class="section-title">App Demonstration</h2>
 
-      <div class="grid">
-        <div class="card price-card">
-          <h3>1 Day Pass</h3>
+      <p class="section-subtitle">
+        Watch the Ride Filter demonstration video.
+      </p>
+
+      <div class="video-wrapper">
+        <video
+          controls
+          preload="metadata"
+          playsinline
+          poster="/ride-filter-logo.png.png">
+          <source src="/ridefilter-demo.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="installation">
+    <div class="container">
+      <h2 class="section-title">Installation Guide</h2>
+
+      <p class="section-subtitle">
+        Follow these steps to install the Android application.
+      </p>
+
+      <div class="steps-grid">
+
+        <article class="step-card">
+          <div class="step-number">1</div>
+          <h3>Download APK</h3>
+          <p>
+            Download the APK using the official download link.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">2</div>
+          <h3>Open the File</h3>
+          <p>
+            Open the downloaded APK file from your device's Downloads folder.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">3</div>
+          <h3>Allow Installation</h3>
+          <p>
+            If Android asks, allow installation from the source you used.
+            Only proceed if you trust the APK source.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">4</div>
+          <h3>Install App</h3>
+          <p>
+            Follow the Android installation instructions.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">5</div>
+          <h3>Open Ride Filter</h3>
+          <p>
+            Open the application after installation.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-number">6</div>
+          <h3>Configure Settings</h3>
+          <p>
+            Review the in-app instructions and configure available preferences.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="passes">
+    <div class="container">
+      <h2 class="section-title">Ride Filter Passes</h2>
+
+      <p class="section-subtitle">
+        Review the available pass options and their activation conditions
+        before purchasing.
+      </p>
+
+      <div class="pricing-grid">
+
+        <article class="price-card">
+          <h3>Starter Pass</h3>
           <div class="price">₹10</div>
-          <p>Access for 1 day</p>
-        </div>
+          <p>Check the app for current validity and features.</p>
+          <a class="btn btn-secondary" href="#contact">Contact Support</a>
+        </article>
 
-        <div class="card price-card">
-          <h3>3 Days Pass</h3>
+        <article class="price-card">
+          <h3>Basic Pass</h3>
           <div class="price">₹25</div>
-          <p>Access for 3 days</p>
-        </div>
+          <p>Check the app for current validity and features.</p>
+          <a class="btn btn-secondary" href="#contact">Contact Support</a>
+        </article>
 
-        <div class="card price-card">
-          <h3>1 Week Pass</h3>
+        <article class="price-card">
+          <h3>Standard Pass</h3>
           <div class="price">₹50</div>
-          <p>Access for 7 days</p>
-        </div>
+          <p>Check the app for current validity and features.</p>
+          <a class="btn btn-secondary" href="#contact">Contact Support</a>
+        </article>
 
-        <div class="card price-card">
-          <h3>1 Month Pass</h3>
+        <article class="price-card">
+          <h3>Premium Pass</h3>
           <div class="price">₹200</div>
-          <p>Access for 30 days</p>
+          <p>Check the app for current validity and features.</p>
+          <a class="btn btn-secondary" href="#contact">Contact Support</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+
+      <p class="section-subtitle">
+        Answers to common questions about Ride Filter.
+      </p>
+
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>What is Ride Filter?</summary>
+          <p>
+            Ride Filter is an independent Android utility application
+            designed to help drivers manage supported ride requests
+            using distance preferences.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Is Ride Filter an official Rapido application?</summary>
+          <p>
+            No. Ride Filter is an independent application and is not
+            affiliated with, endorsed by or officially connected to Rapido.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How can I download Ride Filter?</summary>
+          <p>
+            Use the download section on this website to access the
+            available Android APK release.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which vehicles are supported?</summary>
+          <p>
+            The application is designed for supported Bike, Auto and Car
+            ride categories. Actual availability depends on the app version.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do I get help?</summary>
+          <p>
+            You can contact Ride Filter support using the WhatsApp
+            or email contact details on this website.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do passes work?</summary>
+          <p>
+            Available pass options, validity and activation conditions
+            should be checked in the application before purchase.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Support</h2>
+
+      <p class="section-subtitle">
+        Need assistance? Contact the Ride Filter support team.
+      </p>
+
+      <div class="contact-grid">
+
+        <div class="contact-card">
+          <h3>WhatsApp Support</h3>
+          <p>Contact us for application-related assistance.</p>
+          <a
+            class="btn btn-primary"
+            href="https://wa.me/919068920822?text=Hello%20Ride%20Filter%20Support"
+            target="_blank"
+            rel="noopener noreferrer">
+            WhatsApp Us
+          </a>
         </div>
-      </div>
 
-      <p class="disclaimer">
-        Pass purchase and activation are handled inside the Ride Filter app.
-        Check the displayed plan details and payment confirmation in the app
-        before completing a purchase.
-      </p>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="container">
-      <div class="section-heading">
-        <h2>Frequently Asked Questions</h2>
-        <p>Common questions about Ride Filter.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>1. What is Ride Filter?</h3>
-        <p>Ride Filter is an Android utility app designed to filter supported Rapido ride requests using pickup and trip distance preferences.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>2. Which rides does Ride Filter support?</h3>
-        <p>Ride Filter is designed for supported Rapido Bike, Auto and Car ride interfaces. It does not advertise support for other ride platforms.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>3. Does Ride Filter guarantee earnings?</h3>
-        <p>No. Ride Filter does not guarantee rides, income, earnings or any particular result. Ride availability depends on the platform and local conditions.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>4. Why does the app request Accessibility permission?</h3>
-        <p>The Accessibility service is used for the ride-related functionality described in the app, including detecting relevant information displayed in the supported Rapido interface and carrying out configured actions. Review the in-app permission explanation before enabling it.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>5. How do I buy a pass?</h3>
-        <p>Open the Ride Filter app, go to the pass purchase section, select an available plan and complete the payment process shown in the app.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>6. What if my pass is not activated?</h3>
-        <p>First check your payment status and internet connection. If the pass is still not activated after a successful payment, contact support with your payment reference details. Do not share passwords, OTPs or sensitive payment credentials.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>7. Is Ride Filter available on the Google Play Store?</h3>
-        <p>The app is currently provided through the APK download link on this website.</p>
-      </div>
-
-      <div class="faq-item">
-        <h3>8. How can I contact support?</h3>
-        <p>Email us at <a href="mailto:ridefiltersupport@gmail.com">ridefiltersupport@gmail.com</a> for help with the app.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRIVACY POLICY -->
-  <section id="privacy">
-    <div class="container legal">
-      <div class="section-heading">
-        <h2>Privacy Policy</h2>
-        <p>Last updated: November 23, 2026</p>
-      </div>
-
-      <h3>1. Introduction</h3>
-      <p>
-        This Privacy Policy explains how Ride Filter ("we", "our" or "the app")
-        handles information when you visit this website or use the Ride Filter
-        Android application.
-      </p>
-
-      <h3>2. Information and Account Services</h3>
-      <p>
-        The application provides account, pass and referral-related features.
-        Information needed to provide these features, such as account details,
-        pass status, payment verification records and referral records, may be
-        processed through the app's backend services, including Firebase.
-      </p>
-
-      <h3>3. Accessibility Permission</h3>
-      <p>
-        Ride Filter uses Android Accessibility permission for its ride-related
-        functionality. This may involve reading relevant information displayed
-        in the supported Rapido interface and performing actions configured
-        by the user.
-      </p>
-      <p>
-        Accessibility permission is sensitive. It should be enabled only if
-        you understand and agree with the explanation shown inside the app.
-        Do not enable it if you do not want the app to use this functionality.
-      </p>
-
-      <h3>4. Payments</h3>
-      <p>
-        Pass payments are processed using the payment service presented in
-        the app, including Razorpay. Payment verification information may be
-        handled by the app's backend to confirm pass activation.
-        Ride Filter does not ask users to share their payment passwords,
-        UPI PINs or OTPs with support.
-      </p>
-
-      <h3>5. Referrals</h3>
-      <p>
-        If you use the referral feature, referral-related information may be
-        processed by the app's backend to track eligible referrals and rewards.
-      </p>
-
-      <h3>6. Website Analytics and Advertising</h3>
-      <p>
-        This website uses Google Analytics to understand website usage.
-        Google AdSense may display advertisements on this website.
-        These services may use cookies or similar technologies according
-        to their own policies and settings.
-      </p>
-      <p>
-        You can learn more about Google's practices through
-        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.
-      </p>
-
-      <h3>7. Data Sharing</h3>
-      <p>
-        Information may be processed by service providers used to operate
-        app features, such as Firebase and payment processing services.
-        We do not offer personal information for sale.
-      </p>
-
-      <h3>8. Data Security</h3>
-      <p>
-        We take reasonable steps to protect information handled by the app
-        and its service providers. No internet-based system can be guaranteed
-        to be completely secure.
-      </p>
-
-      <h3>9. Children's Privacy</h3>
-      <p>
-        Ride Filter is not intended for children under 13. We do not knowingly
-        collect personal information from children under 13.
-      </p>
-
-      <h3>10. Changes to This Policy</h3>
-      <p>
-        We may update this Privacy Policy when app features or legal
-        requirements change. The updated policy will be published on this page.
-      </p>
-
-      <h3>11. Contact</h3>
-      <p>
-        For privacy questions, contact:
-        <a href="mailto:ridefiltersupport@gmail.com">ridefiltersupport@gmail.com</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- TERMS -->
-  <section id="terms">
-    <div class="container legal">
-      <div class="section-heading">
-        <h2>Terms & Conditions</h2>
-        <p>Last updated: November 23, 2026</p>
-      </div>
-
-      <h3>1. Acceptance</h3>
-      <p>
-        By downloading, installing or using Ride Filter, you agree to these
-        Terms and Conditions. If you do not agree, do not use the app.
-      </p>
-
-      <h3>2. Independent Application</h3>
-      <p>
-        Ride Filter is an independent third-party application. It is not
-        owned by, affiliated with, sponsored by or endorsed by Rapido.
-        Rapido names and trademarks belong to their respective owners.
-      </p>
-
-      <h3>3. Supported Functionality</h3>
-      <p>
-        The app is designed for supported Rapido Bike, Auto and Car ride
-        interfaces. Functionality may change or become unavailable due to
-        updates, device settings, platform changes or technical limitations.
-      </p>
-
-      <h3>4. User Responsibility</h3>
-      <p>
-        You are responsible for reviewing ride details, configuring app
-        settings and using the application safely and lawfully. Do not use
-        the app while driving or in a way that distracts you from the road.
-      </p>
-
-      <h3>5. No Earnings Guarantee</h3>
-      <p>
-        Ride Filter does not guarantee ride acceptance, ride availability,
-        income, savings or any particular business outcome.
-      </p>
-
-      <h3>6. Passes and Payments</h3>
-      <p>
-        Paid features are subject to the pass duration and details displayed
-        in the app at the time of purchase. Payment verification and pass
-        activation may require a working internet connection.
-      </p>
-
-      <h3>7. Acceptable Use</h3>
-      <p>
-        You must not misuse, reverse engineer, distribute modified versions
-        of the app, or use it for unlawful activities.
-      </p>
-
-      <h3>8. Changes and Availability</h3>
-      <p>
-        We may update, modify, suspend or discontinue app features when
-        necessary for maintenance, security or compatibility.
-      </p>
-
-      <h3>9. Contact</h3>
-      <p>
-        For questions about these terms, contact
-        <a href="mailto:ridefiltersupport@gmail.com">ridefiltersupport@gmail.com</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- REFUND POLICY -->
-  <section id="refund">
-    <div class="container legal">
-      <div class="section-heading">
-        <h2>Refund Policy</h2>
-        <p>Last updated: November 23, 2026</p>
-      </div>
-
-      <h3>1. Digital Pass Purchases</h3>
-      <p>
-        Ride Filter offers digital access passes. Please review the pass
-        duration and price shown inside the app before making a payment.
-      </p>
-
-      <h3>2. Failed or Pending Payments</h3>
-      <p>
-        If money is deducted but the pass is not activated, contact our
-        support team with the payment reference number. We will review
-        the transaction and assist with verification.
-      </p>
-
-      <h3>3. Duplicate Payments</h3>
-      <p>
-        If you believe you were charged more than once for the same purchase,
-        contact support with the relevant transaction references so the
-        payments can be checked.
-      </p>
-
-      <h3>4. Refund Requests</h3>
-      <p>
-        Refund requests will be reviewed according to the transaction status,
-        applicable payment provider rules and applicable law. A refund is
-        not guaranteed for every completed digital purchase.
-      </p>
-
-      <h3>5. Contact for Refund Support</h3>
-      <p>
-        Email:
-        <a href="mailto:ridefiltersupport@gmail.com">ridefiltersupport@gmail.com</a>
-      </p>
-      <p>
-        Include your registered account details and payment reference.
-        Never send your UPI PIN, OTP or payment password.
-      </p>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact-box">
-        <h2>Need Help with Ride Filter?</h2>
-        <p>
-          For app installation, pass activation, payment verification,
-          referrals or other support, contact our support team.
-        </p>
-
-        <a class="btn" href="mailto:ridefiltersupport@gmail.com">
-          Email Support
-        </a>
-
-        <p style="margin-top:18px;">
-          <a href="https://wa.me/919068920822?text=Hello%20Ride%20Filter%20Support"
-             target="_blank" rel="noopener noreferrer">
-            Contact on WhatsApp
+        <div class="contact-card">
+          <h3>Email Support</h3>
+          <p>Send your questions or feedback by email.</p>
+          <a
+            class="btn btn-secondary"
+            href="mailto:support@ridefilter.in">
+            Email Us
           </a>
-        </p>
+        </div>
 
-        <p>
-          <a href="https://chat.whatsapp.com/KxoLq2fBCbl5OqmsDmIwgU?s=cl&p=a&mlu=4&ilr=4"
-             target="_blank" rel="noopener noreferrer">
-            Join WhatsApp Updates Group
-          </a>
-        </p>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="container">
-    <p>© <span id="year"></span> Ride Filter. All rights reserved.</p>
 
-    <div class="footer-links">
-      <a href="#about">About</a>
-      <a href="#download">Download</a>
-      <a href="#privacy">Privacy Policy</a>
-      <a href="#terms">Terms & Conditions</a>
-      <a href="#refund">Refund Policy</a>
-      <a href="#contact">Contact</a>
+    <div class="footer-content">
+      <a class="brand" href="#home">
+        <img
+          src="/ride-filter-logo.png.png"
+          alt="Ride Filter logo"
+          width="42"
+          height="42">
+        <span>Ride Filter</span>
+      </a>
+
+      <nav class="footer-links" aria-label="Legal and information links">
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms-and-conditions.html">Terms &amp; Conditions</a>
+        <a href="/refund-policy.html">Refund Policy</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
 
-    <p>
+    <p class="footer-note">
+      © <span id="year"></span> Ride Filter. All rights reserved.
+    </p>
+
+    <p class="footer-note">
       Ride Filter is an independent application and is not affiliated with Rapido.
     </p>
+
   </div>
 </footer>
 
@@ -1112,7 +1187,30 @@
 </a>
 
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector(".nav-links");
+
+  menuToggle.addEventListener("click", function () {
+    const isExpanded =
+      menuToggle.getAttribute("aria-expanded") === "true";
+
+    menuToggle.setAttribute(
+      "aria-expanded",
+      String(!isExpanded)
+    );
+
+    navigation.classList.toggle("active");
+  });
+
+  navigation.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      navigation.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 </script>
 
 </body>
